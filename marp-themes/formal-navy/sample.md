@@ -30,7 +30,7 @@ paginate: true
 
 - `#` に下線が付き、**強調**にはアクセント色が付きます。
 - `_class` は1枚だけに適用されます。複数指定は空白区切りです。
-- HTML要素の例には VS Code の `markdown.marp.enableHtml` を有効にします。
+- HTML要素の例には VS Code の `markdown.marp.html` を有効にします。
 
 > 通常スライドの末尾に置いた引用は、下端の要点欄に表示されます。
 
@@ -186,7 +186,7 @@ smallよりさらに小さい(19px -> 15px)
 
 <div class="panel">背景色と余白の付いた囲みです。</div>
 
-本文中での協調等に利用します
+本文中での強調等に利用します
 
 
 ```html
