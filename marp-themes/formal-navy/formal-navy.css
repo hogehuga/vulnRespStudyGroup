@@ -1,0 +1,259 @@
+/* @theme formal-navy */
+@import 'default';
+
+/* 16:9 / 1280 × 720 */
+section {
+  --gutter: 70px;
+  --summary-bottom: 42px;
+  --summary-line: 30px;
+  --summary-padding: 10px;
+
+  --canvas: #fbfcfe;
+  --ink: #17263b;
+  --heading: #163d65;
+  --secondary: #245b85;
+  --muted: #526980;
+  --accent: #116894;
+  --rule: #1687ac;
+  --surface: #eef4f8;
+  --table-head: #e4eef6;
+  --outline: #b5d2e2;
+  --summary-bg: #eaf5f8;
+  --summary-ink: #183e51;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+  padding: 58px var(--gutter) 48px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 27px;
+  line-height: 1.42;
+  text-align: left;
+}
+
+/* TLP ラベルを左上に表示する。 */
+section.tlp-clear { --tlp-label: "TLP:CLEAR"; --tlp-color: #fff; }
+section.tlp-green { --tlp-label: "TLP:GREEN"; --tlp-color: #33ff00; }
+section.tlp-amber { --tlp-label: "TLP:AMBER"; --tlp-color: #ffc000; }
+section.tlp-red   { --tlp-label: "TLP:RED";   --tlp-color: #ff2b2b; }
+
+section:is(.tlp-clear, .tlp-green, .tlp-amber, .tlp-red):not(.tlp-none)::before {
+  content: var(--tlp-label);
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  width: 128px;
+  height: 32px;
+  background: #000;
+  color: var(--tlp-color);
+  font: 700 20px/32px Arial, Helvetica, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+section > header,
+section > footer {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+section > header {
+  inset: 14px var(--gutter) auto 150px;
+  text-align: right;
+}
+
+section > footer {
+  inset: auto 145px 14px var(--gutter);
+  font-size: 17px;
+  line-height: 22px;
+  text-align: left;
+}
+
+section[data-marpit-pagination]::after {
+  content: attr(data-marpit-pagination) "/" attr(data-marpit-pagination-total);
+  position: absolute;
+  inset: auto 34px 14px auto;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* 通常ページのタイトルは先頭に # を書くと上端が揃う。 */
+section h1,
+section h2,
+section h3 {
+  color: var(--heading);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+section > h1 {
+  flex: none;
+  margin: 0 0 19px;
+  padding: 0 0 12px;
+  border-bottom: 3px solid var(--rule);
+  font-size: 45px;
+}
+
+section h2 { margin: 0.55em 0 0.25em; font-size: 34px; }
+section h3 { margin: 0.55em 0 0.25em; color: var(--secondary); font-size: 26px; }
+section p { margin: 0.35em 0; }
+section strong, section a { color: var(--accent); }
+section ul, section ol { margin: 0.3em 0; padding-inline-start: 1.35em; }
+section li + li { margin-top: 0.16em; }
+section table { font-size: 21px; }
+section th, section td { padding: 7px 12px; border-color: var(--outline); }
+section th { background: var(--table-head); color: var(--heading); }
+section tr, section tr:nth-child(even) { background: var(--canvas); }
+section pre, section :not(pre) > code { background: var(--surface); color: var(--ink); }
+section pre { font-size: 19px; }
+
+section blockquote {
+  margin: 0.55em 0;
+  padding: var(--summary-padding) 18px;
+  border: 0;
+  border-left: 6px solid var(--rule);
+  background: var(--summary-bg);
+  color: var(--summary-ink);
+  font-size: 23px;
+  line-height: var(--summary-line);
+}
+
+section blockquote::before,
+section blockquote::after { content: none; }
+
+section blockquote > p { margin: 0; }
+
+/* 通常ページの最後のトップレベルの > だけを下端固定。
+ * 本文の下に最大2行分を確保し、1行/2行ともに下端を揃える。 */
+section:not(.title, .lead, .section):has(> blockquote:not(:has(~ :not(header, footer)))) {
+  padding-bottom: calc(var(--summary-bottom) + 2 * var(--summary-line) + 2 * var(--summary-padding) + 16px);
+}
+
+section:not(.title, .lead, .section) > blockquote:not(:has(~ :not(header, footer))) {
+  position: absolute;
+  inset: auto var(--gutter) var(--summary-bottom);
+  margin: 0;
+}
+
+/* 表紙と章扉の共通配色。 */
+section:is(.title, .lead) {
+  --canvas: #123a5b;
+  --ink: #f8fcff;
+  --heading: #fff;
+  --secondary: #c0d7e7;
+  --muted: #bed2e2;
+  --accent: #b8edff;
+  --rule: #64b9d8;
+  --surface: #1a476a;
+  --table-head: #1a476a;
+  --outline: #4c7594;
+  --summary-bg: #1a476a;
+  --summary-ink: #f8fcff;
+}
+
+section.title {
+  padding-top: 228px;
+  padding-bottom: 54px;
+}
+
+section.title > h1 {
+  font-size: 58px;
+  margin-bottom: 15px;
+}
+
+section.title > h2 {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 38px;
+  font-weight: 500;
+}
+
+section:is(.title, .lead) > h3 {
+  margin: 18px 0 14px 16%;
+  color: var(--muted);
+  font-size: 24px;
+  font-weight: 500;
+  text-align: right;
+}
+
+section.title > p {
+  margin: 0;
+  font-size: 23px;
+  text-align: right;
+}
+
+section.title > p:first-of-type { margin-top: auto; }
+
+section.lead {
+  padding-top: 281px;
+  padding-bottom: 55px;
+}
+
+section.lead > h1 { font-size: 56px; }
+section.lead > h2 { margin: 0; font-size: 30px; color: var(--secondary); font-weight: 500; }
+section.lead > ul {
+  align-self: flex-end;
+  width: 40%;
+  margin: auto 0 0;
+  color: var(--secondary);
+  font-size: 22px;
+}
+
+section.lead > ul strong { font-weight: 800; }
+
+/* 添付サンプルの class: section にも対応する淡色の章扉。 */
+section.section {
+  --canvas: #e9f2f9;
+  justify-content: center;
+}
+
+section.section > h1 { font-size: 52px; }
+
+/* レイアウトを保ったまま反転。title / lead との併用も可。 */
+section.invert {
+  color-scheme: dark;
+  --canvas: #17263b;
+  --ink: #f1f6fd;
+  --heading: #f6faff;
+  --secondary: #b9d1e6;
+  --muted: #b6c9dc;
+  --accent: #9cdef8;
+  --rule: #67c2e3;
+  --surface: #223850;
+  --table-head: #263e58;
+  --outline: #4d6580;
+  --summary-bg: #203b53;
+  --summary-ink: #effaff;
+}
+
+section.small { font-size: 23px; }
+section .small { font-size: 19px; }
+section .tiny { font-size: 15px; }
+section .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+section .panel { background: var(--surface); border-radius: 12px; padding: 19px 23px; }
+section .flow { display: flex; align-items: center; gap: 8px; margin: 32px 0; }
+section .flow span {
+  flex: 1;
+  padding: 17px 13px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  font-weight: 600;
+}
+section .flow b { color: var(--secondary); font-size: 24px; }
