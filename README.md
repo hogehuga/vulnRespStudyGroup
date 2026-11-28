@@ -196,3 +196,8 @@ youtube向けの、アバターを使った配信
   - 2026-02-07 [【第14回】サイバーセキュリティ勉強会2026冬 in 塩尻; LT](https://shiojiri-cyber.connpass.com/event/372811/)
   - 2026-05-09 [セキュリティ集会 in VRChat（データ主権を考える）](https://vrc-ta-hub.com/community/54/)
     - [対応する資料](https://github.com/hogehuga/vulnRespStudyGroup/tree/master/report/20260509-securityMeetingInVRChat)
+- 2026
+  - 2026-10-24 [CoRepo VR(セキュリティ集会 in VRChat)(後援：NPO日本ネットワークセキュリティ協会)]
+  - 2026-11-18 [CodeBlue2026 CyberTAMAGO](https://cybertamago.org/)
+  - 2026-11-25 [C7 AIの進化がもたらす脆弱性対応の新たな波 -現場のリアルとこれから-](https://internetweek.jp/2026/archives/program/c7)
+  - 2026-11-25 [B3 脆弱性管理を議論しよう！（with AI）](https://internetweek.jp/2026/archives/program/b3)
